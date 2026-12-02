@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megalopolis: a city builder on a map that never ends</title>
+<meta name="description" content="Zone, power and grow a city in a pixel-art city builder in the spirit of the 90s classics, on an infinite procedural map. Early preview for macOS.">
+<meta property="og:title" content="Megalopolis">
+<meta property="og:description" content="A pixel-art city builder in the spirit of the 90s classics, on a map that never ends.">
+<meta property="og:image" content="img/city.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+:root {
+  --sky: #4a9cdc;
+  --sky-pale: #e8f4fb;
+  --ink: #17212b;
+  --muted: #55636f;
+  --line: #d5e2ea;
+  --card: #ffffff;
+  --grass: #3f8a2e;
+  --button: #2b6cb0;
+  --button-hover: #23589a;
+  --code: #eef3f6;
+  --font: -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.6 var(--font);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-pale) 0, #ffffff 560px);
+}
+.page { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
+a { color: var(--button); }
+
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 28px;
+  align-items: center;
+  padding: 56px 0 28px;
+}
+.hero img { width: 136px; height: 136px; image-rendering: auto; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.01em; }
+.tag { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 46ch; }
+.cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.button {
+  display: inline-block;
+  background: var(--button);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.button:hover { background: var(--button-hover); }
+.button:focus-visible { outline: 3px solid #9cc8f0; outline-offset: 2px; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.note {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .hero { grid-template-columns: 1fr; text-align: left; }
+  .hero img { width: 96px; height: 96px; }
+}
+
+.shot { margin: 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  image-rendering: pixelated;
+  background: #0e1218;
+}
+.shot figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+
+section { margin-top: 56px; }
+h2 { font-size: 1.5rem; margin: 0 0 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px 28px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.features li { padding-left: 18px; position: relative; }
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  background: var(--grass);
+  transform: rotate(45deg);
+}
+.features b { font-weight: 600; }
+.steps { padding-left: 1.3em; margin: 0; }
+.steps li { margin: 6px 0; }
+code, kbd {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; }
+pre {
+  background: var(--code);
+  border-radius: 6px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  font: 0.88rem/1.5 var(--mono);
+}
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 40px; }
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <img src="img/icon-256.png" alt="Megalopolis icon: a city block of towers and houses on a floating tile">
+    <div>
+      <h1>Megalopolis</h1>
+      <p class="tag">A pixel-art city builder in the spirit of the 90s classics, with zones, power lines and traffic jams, on a map that never ends.</p>
+    </div>
+    <div class="cta">
+      <a class="button" href="https://github.com/poitch/play-megalopolis/releases/latest/download/Megalopolis-macOS.zip">Download for macOS</a>
+      <span class="meta">Version 0.1.0 · Apple silicon and Intel · 66 MB · Windows and Linux coming</span>
+    </div>
+    <p class="note">This is an early preview for friends. Expect rough edges, and please tell me what breaks: <a href="https://github.com/poitch/play-megalopolis/issues">open an issue</a>.</p>
+  </header>
+
+  <figure class="shot">
+    <img src="img/city.png" width="1600" height="900" alt="A city of 25,000 people: houses, apartment blocks and towers along a grid of streets, factories and coal plants at the back">
+    <figcaption>A city of 25,500 after 29 years: houses at the edges, apartments and offices downtown, industry and coal plants at the back.</figcaption>
+  </figure>
+
+  <section aria-labelledby="getting-started">
+    <h2 id="getting-started">Opening it, and your first city</h2>
+    <div class="two">
+      <div>
+        <h3>On a Mac</h3>
+        <p>The app isn't notarized by Apple yet, so macOS asks before opening it the first time.</p>
+        <ol class="steps">
+          <li>Unzip the download and drag <b>Megalopolis</b> to Applications.</li>
+          <li>Open it. When macOS says it can't check the app, click <b>Done</b>.</li>
+          <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to Megalopolis, and confirm.</li>
+        </ol>
+        <p>Or, in Terminal:</p>
+        <pre>xattr -dr com.apple.quarantine /Applications/Megalopolis.app</pre>
+      </div>
+      <div>
+        <h3>A first town</h3>
+        <ol class="steps">
+          <li>Press <kbd>P</kbd> and click to place a coal power plant.</li>
+          <li>Press <kbd>1</kbd> and drag a road.</li>
+          <li>Press <kbd>R</kbd>, <kbd>C</kbd> and <kbd>I</kbd> and drag zones along the road: homes, shops and industry.</li>
+          <li>Press <kbd>3</kbd> and drag a power line from the plant to the zones.</li>
+          <li>Press <kbd>Space</kbd> to start the clock, and watch it grow.</li>
+        </ol>
+        <p>Scroll to zoom, <kbd>Q</kbd>/<kbd>E</kbd> to rotate, <kbd>V</kbd> for data maps, <kbd>Esc</kbd> then point at anything to ask what it is and what holds it back. Your cities save on their own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <h2 id="features">What's in it</h2>
+    <ul class="features">
+      <li><b>An infinite world.</b> Hills, lakes, rivers and coasts, generated from a seed: the same seed is the same world anywhere.</li>
+      <li><b>Zones that grow.</b> Homes, shops and industry, light or dense, from cottages to towers, if they have what they need.</li>
+      <li><b>Utilities.</b> Power plants and lines, pumps, water towers, pipes and sewage, laid in an underground view.</li>
+      <li><b>Services.</b> Police, fire, hospitals, schools, colleges, prisons, libraries, museums, parks, zoos, stadiums and marinas.</li>
+      <li><b>Land value, pollution and crime</b>, with data maps that show where and why.</li>
+      <li><b>Traffic.</b> Commuters drive to work, roads jam, cars crawl. Rail, subways, buses and highways take the load off.</li>
+      <li><b>Rewards.</b> A mayor's house, a city hall, a statue, a grand dome, and arcologies for 60,000 people.</li>
+      <li><b>Terraforming.</b> Raise, lower and level land, dig ponds. Roads and rail bridge water and tunnel through hills.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="gallery">
+    <h2 id="gallery">A closer look</h2>
+    <div class="grid">
+      <figure class="shot">
+        <img src="img/cars.gif" width="1120" height="600" alt="Animated: small cars moving through a junction between houses and apartment blocks" loading="lazy">
+        <figcaption>Cars drive where commuters do, and crawl in jams.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/trains.gif" width="1280" height="720" alt="Animated: trains moving along a railway past a station" loading="lazy">
+        <figcaption>Trains between stations take commuters four times as far.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/traffic-map.png" width="1600" height="900" alt="The traffic map: roads coloured by how busy they are" loading="lazy">
+        <figcaption>The traffic map shows where the jams are.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/highway.png" width="1600" height="900" alt="An elevated highway on piers crossing a pond and a road" loading="lazy">
+        <figcaption>Highways stand on piers, joined to the streets by on-ramps.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/rewards.png" width="1600" height="900" alt="Arcologies, a city hall, a mayor's house, a statue and a great white dome" loading="lazy">
+        <figcaption>Rewards come as the city grows: arcologies, city hall, a grand dome.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/transit.png" width="1600" height="900" alt="A rail station, a bus depot with buses, and subway entrances" loading="lazy">
+        <figcaption>Stations, bus depots and subway entrances.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <p>Megalopolis is made with Rust and Godot. Your worlds are saved in <code>~/Library/Application Support/Godot/app_userdata/Megalopolis/worlds/</code>. Found a bug, or have an idea? <a href="https://github.com/poitch/play-megalopolis/issues">Open an issue</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
