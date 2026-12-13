@@ -146,7 +146,9 @@ footer {
     </div>
     <div class="cta">
       <a class="button" href="https://github.com/poitch/play-megalopolis/releases/latest/download/Megalopolis-macOS.zip">Download for macOS</a>
-      <span class="meta">Version 0.5.2 · Apple silicon and Intel · 66 MB · Windows and Linux coming</span>
+      <a class="button" href="https://github.com/poitch/play-megalopolis/releases/latest/download/Megalopolis-Windows.zip">Windows</a>
+      <a class="button" href="https://github.com/poitch/play-megalopolis/releases/latest/download/Megalopolis-Linux.tar.gz">Linux</a>
+      <span class="meta">Version 0.6.0 · Mac (Apple silicon and Intel), Windows and Linux (64-bit)</span>
     </div>
     <p class="note">This is an early preview for friends. Expect rough edges, and please tell me what breaks: <a href="https://github.com/poitch/play-megalopolis/issues">open an issue</a>.</p>
   </header>
@@ -166,6 +168,17 @@ footer {
           <li>Unzip the download and drag <b>Megalopolis</b> to Applications.</li>
           <li>Open it. The first time, macOS says it was downloaded from the internet: click <b>Open</b>.</li>
         </ol>
+        <h3>On Windows</h3>
+        <p>The Windows build isn't signed yet, so Windows asks before opening it the first time.</p>
+        <ol class="steps">
+          <li>Unzip the download. Keep <b>Megalopolis.exe</b> and <b>megalopolis_godot.dll</b> together in the same folder.</li>
+          <li>Open <b>Megalopolis.exe</b>. If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        </ol>
+        <h3>On Linux</h3>
+        <ol class="steps">
+          <li>Unpack it: <code>tar -xzf Megalopolis-Linux.tar.gz</code>, which gives the game and its library side by side.</li>
+          <li>Run <code>./Megalopolis.x86_64</code>. It uses Vulkan; without it, add <code>--rendering-driver opengl3</code>.</li>
+        </ol>
       </div>
       <div>
         <h3>A first town</h3>
@@ -175,9 +188,9 @@ footer {
           <li>Press <kbd>R</kbd>, <kbd>C</kbd> and <kbd>I</kbd> and drag zones along the road: homes, shops and industry.</li>
           <li>Press <kbd>3</kbd> and drag a power line from the plant to the zones.</li>
           <li>Press <kbd>Space</kbd> to start the clock, and watch it grow.</li>
-          <li>Keep an eye on the money at the bottom of the palette: you start with $20,000. Click it (or <kbd>⌘B</kbd>) for the budget, taxes and loans. When the town grows, give it a landfill (<kbd>0</kbd>).</li>
+          <li>Keep an eye on the money at the bottom of the palette: you start with $20,000. Click it (or <kbd>⌘B</kbd>; <kbd>Ctrl+B</kbd> on Windows and Linux) for the budget, taxes and loans. When the town grows, give it a landfill (<kbd>0</kbd>).</li>
         </ol>
-        <p>Scroll to zoom, <kbd>Q</kbd>/<kbd>E</kbd> to rotate, <kbd>V</kbd> for data maps, <kbd>Esc</kbd> then point at anything to ask what it is and what holds it back. <kbd>⌘D</kbd> pins a waypoint, <kbd>⌘J</kbd> jumps back to one. Your cities save on their own, and reopen where you left them.</p>
+        <p>Scroll to zoom, <kbd>Q</kbd>/<kbd>E</kbd> to rotate, <kbd>V</kbd> for data maps, <kbd>Esc</kbd> then point at anything to ask what it is and what holds it back. <kbd>⌘D</kbd> (<kbd>Ctrl+D</kbd>) pins a waypoint, <kbd>⌘J</kbd> (<kbd>Ctrl+J</kbd>) jumps back to one. Your cities save on their own, and reopen where you left them.</p>
       </div>
     </div>
   </section>
@@ -286,7 +299,7 @@ footer {
   </section>
 
   <footer>
-    <p>Megalopolis is made with Rust and Godot. Your worlds are saved in <code>~/Library/Application Support/Godot/app_userdata/Megalopolis/worlds/</code>. Found a bug, or have an idea? <a href="https://github.com/poitch/play-megalopolis/issues">Open an issue</a>.</p>
+    <p>Megalopolis is made with Rust and Godot. Your worlds are saved in <code>~/Library/Application Support/Godot/app_userdata/Megalopolis/worlds/</code> on a Mac, <code>%APPDATA%\Godot\app_userdata\Megalopolis\worlds\</code> on Windows and <code>~/.local/share/godot/app_userdata/Megalopolis/worlds/</code> on Linux. Found a bug, or have an idea? <a href="https://github.com/poitch/play-megalopolis/issues">Open an issue</a>.</p>
   </footer>
 </div>
 </body>
