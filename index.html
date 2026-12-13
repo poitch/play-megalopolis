@@ -145,7 +145,7 @@ footer {
     </div>
     <div class="cta">
       <a class="button" href="https://github.com/poitch/play-megalopolis/releases/latest/download/Megalopolis-macOS.zip">Download for macOS</a>
-      <span class="meta">Version 0.5.1 · Apple silicon and Intel · 66 MB · Windows and Linux coming</span>
+      <span class="meta">Version 0.5.2 · Apple silicon and Intel · 66 MB · Windows and Linux coming</span>
     </div>
     <p class="note">This is an early preview for friends. Expect rough edges, and please tell me what breaks: <a href="https://github.com/poitch/play-megalopolis/issues">open an issue</a>.</p>
   </header>
@@ -160,14 +160,11 @@ footer {
     <div class="two">
       <div>
         <h3>On a Mac</h3>
-        <p>The app isn't notarized by Apple yet, so macOS asks before opening it the first time.</p>
+        <p>The app is signed and notarized by Apple, so it opens like any other.</p>
         <ol class="steps">
           <li>Unzip the download and drag <b>Megalopolis</b> to Applications.</li>
-          <li>Open it. When macOS says it can't check the app, click <b>Done</b>.</li>
-          <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> next to Megalopolis, and confirm.</li>
+          <li>Open it. The first time, macOS says it was downloaded from the internet: click <b>Open</b>.</li>
         </ol>
-        <p>Or, in Terminal:</p>
-        <pre>xattr -dr com.apple.quarantine /Applications/Megalopolis.app</pre>
       </div>
       <div>
         <h3>A first town</h3>
